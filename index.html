@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AURA Resume Builder</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <header>
+        <div>
+            <h1>Resume Builder</h1>
+            <p>Your details stay in this browser.</p>
+        </div>
+        <div class="actions">
+            <button id="sample" class="quiet">Load sample</button>
+            <button id="clear" class="quiet danger">Clear all</button>
+            <button id="print">Save as PDF</button>
+        </div>
+    </header>
+
+    <main>
+        <section id="editor">
+            <label>Full name
+                <input data-key="name" placeholder="e.g., Priya Kumar">
+            </label>
+            <label>Contact line
+                <input data-key="contact" placeholder="Email | Phone | GitHub | LinkedIn">
+            </label>
+            <label>Summary
+                <textarea data-key="summary" placeholder="e.g., Final-year CS student who builds web apps"></textarea>
+            </label>
+            <p class="hint">Below, start a line with "-" to make a bullet. Other lines become bold titles.</p>
+            <label>Education
+                <textarea data-key="education" placeholder="e.g., B.Tech CSE, ABC College (2023 - 2027)"></textarea>
+            </label>
+            <label>Skills
+                <textarea data-key="skills" placeholder="e.g., JavaScript, Python, SQL, React"></textarea>
+            </label>
+            <label>Projects
+                <textarea data-key="projects"
+                    placeholder="e.g., - Built a React app that reduced load time by 40%"></textarea>
+            </label>
+            <label>Experience
+                <textarea data-key="experience" placeholder="e.g., Web Developer Intern, XYZ Labs"></textarea>
+            </label>
+            <label>Certifications
+                <textarea data-key="certifications" placeholder="e.g., - AWS Cloud Foundations"></textarea>
+            </label>
+        </section>
+
+        <section id="preview">
+            <div class="toolbar">
+                <select data-key="font" aria-label="Resume font">
+                    <option value="sans">Modern sans</option>
+                    <option value="serif">Classic serif</option>
+                </select>
+                <input type="color" data-key="accent" aria-label="Heading color">
+                <span id="pages"></span>
+            </div>
+            <article id="resume" aria-label="Resume preview"></article>
+        </section>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,256 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: #0f1117;
+    color: #e5e7eb;
+    font-family: Inter, sans-serif;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    padding: 16px 24px;
+    background: #161922;
+    border-bottom: 1px solid #2a2f3e;
+}
+
+h1 {
+    font: 600 1.4rem "Space Grotesk", sans-serif;
+}
+
+header p {
+    color: #9ca3af;
+    font-size: 0.85rem;
+}
+
+.actions,
+.toolbar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+button {
+    background: #8b5cf6;
+    color: #fff;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    padding: 10px 16px;
+    font: 600 0.9rem Inter, sans-serif;
+    cursor: pointer;
+}
+
+button.quiet {
+    background: transparent;
+    border-color: #2a2f3e;
+}
+
+button.danger:hover {
+    border-color: #ef4444;
+    color: #f87171;
+}
+
+main {
+    flex: 1;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: minmax(300px, 2fr) 3fr;
+}
+
+#editor,
+#preview {
+    overflow-y: auto;
+}
+
+#editor {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 24px;
+    background: #161922;
+    border-right: 1px solid #2a2f3e;
+}
+
+label {
+    display: grid;
+    gap: 6px;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+input,
+textarea,
+select {
+    background: #1d212e;
+    color: #fff;
+    border: 1px solid #2a2f3e;
+    border-radius: 8px;
+    padding: 10px;
+    font: 0.9rem Inter, sans-serif;
+}
+
+textarea {
+    min-height: 72px;
+    resize: none;
+    overflow: hidden;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+    outline: none;
+    border-color: #8b5cf6;
+    box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.3);
+}
+
+button:focus-visible {
+    outline: 2px solid #3b82f6;
+    outline-offset: 2px;
+}
+
+.hint {
+    padding: 10px 12px;
+    background: rgba(139, 92, 246, 0.12);
+    border-left: 3px solid #8b5cf6;
+    border-radius: 4px;
+    font-size: 0.82rem;
+    color: #d1d5db;
+}
+
+#preview {
+    padding: 32px;
+    background: #1e222d;
+}
+
+.toolbar {
+    justify-content: center;
+    margin-bottom: 20px;
+    font-size: 0.85rem;
+}
+
+input[type="color"] {
+    width: 44px;
+    height: 40px;
+    padding: 4px;
+    cursor: pointer;
+}
+
+/* Resume sheet */
+
+#resume {
+    --accent: #111111;
+    width: 210mm;
+    min-height: 297mm;
+    margin: 0 auto;
+    padding: 14mm;
+    background: #fff;
+    color: #111;
+    border-radius: 3px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    font-size: 10.5pt;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+}
+
+#resume.serif {
+    font-family: Georgia, serif;
+}
+
+#resume.sample {
+    color: #9ca3af;
+}
+
+#resume h2 {
+    font-size: 20pt;
+    text-align: center;
+    color: var(--accent);
+}
+
+#resume .contact {
+    text-align: center;
+}
+
+#resume h3 {
+    font-size: 11.5pt;
+    color: var(--accent);
+    border-bottom: 1px solid var(--accent);
+    margin: 12px 0 6px;
+}
+
+#resume.sample h2,
+#resume.sample h3 {
+    color: #9ca3af;
+    border-color: #d1d5db;
+}
+
+#resume ul {
+    padding-left: 18px;
+}
+
+#resume .title {
+    font-weight: 600;
+}
+
+@media (max-width: 800px) {
+    body {
+        height: auto;
+    }
+
+    main {
+        grid-template-columns: 1fr;
+    }
+
+    #preview {
+        padding: 16px;
+    }
+}
+
+@page {
+    size: A4;
+    margin: 14mm;
+}
+
+@media print {
+
+    header,
+    #editor,
+    .toolbar,
+    #resume.sample {
+        display: none;
+    }
+
+    body {
+        display: block;
+        height: auto;
+        background: #fff;
+    }
+
+    main {
+        display: block;
+    }
+
+    #preview {
+        overflow: visible;
+        padding: 0;
+        background: #fff;
+    }
+
+    #resume {
+        zoom: 1 !important;
+        width: auto;
+        min-height: 0;
+        padding: 0;
+        border-radius: 0;
+        box-shadow: none;
+    }
+}
